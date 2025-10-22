@@ -1,0 +1,320 @@
+:root{
+    --blanco: #ffffff; 
+    --oscuro: #212121;
+    --primario: #FFC107;
+    --secundario: #0097A7;
+    --gris: #757575;
+     --grisClaro: #dfe9f3
+}
+
+/* Globales  */
+html { 
+     font-size: 62.5%;
+     box-sizing: border-box; /* hack box model -el border box se encarga de si el usuario le define un paddin de 20 pxieles no se suma ccon la cuenta general, y de esa forma como no se suma.*/
+     scroll-snap-type: y mandatory; /* sirve para hacer scroll chido en las paginas y siempre se declara aqui al principio para activar los demas. si quieres que vaya de lado le pones x */
+    }
+
+    /*scroll snap*/
+.servicios, .navegacion-principal, .formulario { /* se le ponen las clases de donde quieres que el scroll baje y se detenga */
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+
+
+*, *:before, *:after {
+    box-sizing: inherit; /*el asterisco se usa para que selecccione todos los elementos del HTML y le aplica todos los elementos al border box*/
+  }
+
+body { /*lo que se pone en el body se aplica de forma general en todo el documento*/
+    font-size: 16px;/* 1rem = 10 px ( los rems se adaptan mejor a las pantallas) */ 
+    font-family: "Krub", sans-serif;
+    background-image: linear-gradient(to top, var(--grisClaro) 0%, var(--blanco) 100% ); /*sirve para hacer gradiantes*/ 
+
+}
+
+.boton { /*este comando es el basico, que puedes usar siempre para hacer un boton*/
+
+    background-color: var(--secundario);
+    color: var(--blanco);
+    text-decoration: none; 
+    padding: 1rem 3rem;
+    margin-top: 3rem;   
+    font-size: 2rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: .5rem;
+    border: none;
+    /*este paso es para hacer que se vea un poco mejor el responsive*/
+    width: 90%;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .boton{
+        width:auto; 
+    }
+     
+}
+
+.boton:hover{ /*el hover sirve para que cuando pases el mouse haga cambios de color o reaccione distinto*/
+    cursor: pointer; /* cuando haces el codigo, y le pones un input desaparece la mano, pero, con ese comando vuelve a aparecer*/
+}
+
+.sombra {
+    box-shadow: 0px 5px 15px 0px rgba(66,66,66,0.41);
+    background-color: var(--blanco);
+    padding: 2rem;
+    border-radius: 2rem; 
+}
+
+/* tipografia */
+h1 {
+    font-size: 3.8rem;
+}
+
+h2 {
+    font-size: 2.8rem;
+}
+ 
+h3 {
+    font-size: 1.8rem;
+}
+
+h1, h2, h3 { 
+    text-align: center;
+}
+
+
+/* titulos */
+
+/*el codigo de arriba se tiene que usar en todos los proyectos de css, porque es un hack para el rem */
+
+.titulo span { 
+    font-size: 2rem;
+}
+
+.contenedor{
+    max-width: 120rem;
+    margin-top: 0;
+    margin-right: auto;
+    margin-bottom: 0;
+    margin-left: auto;
+
+    /* lo que voy a poner abajo, es un "hack" que tiene css para no poner la fila de arriba completa*/
+
+    margin: 0 /*es el arriba*/ auto /*derecha*/ 0 /*botton*/ auto /*derecha*/;
+    /* existe una forma aun mas corta para acortar el codigo que no diga 0auto0auto*/
+   
+    margin: 0 auto;
+    /* cuando los valores se repiten se pueden elimnar uno de ellos, css sabe que si hay dos valores el primero es arriba y abajo y el segundo derecha izquierda */
+}
+
+/*utilidades*/
+
+.w-sm-100{
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .w-sm-100{
+        width: auto;
+        }
+    }
+
+.flex{
+    display: flex;
+
+}
+
+.alinear-derecha { 
+    justify-content: flex-end;
+
+}
+
+/* navegacion principal */
+.nav-bg {
+    background-color: var(--secundario);
+}
+
+.navegacion-principal {
+    display: flex; 
+    flex-direction: column;    
+}
+
+/*no es necesario definir el display flex porque el media queri se herada automaticamente hacia el codigo que esta abajo, solo hay que cambiar el flex colum a row 
+para que se reinicie a su estao default */
+@media (min-width: 768px) {
+    .navegacion-principal {
+        flex-direction: row;
+        justify-content: space-between; /* comando space sirve para distribuir contenido en un display flex*/
+
+    }
+     
+}
+
+
+.navegacion-principal a {
+    display: block; /*sirve para que tome todo el espacio */
+    text-align: center; /*centrar el texto*/
+    color: var(--blanco);
+    text-decoration: none; /* el comando text-decoration: none; sirve para quitar las lineas de los links*/
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 1rem;
+
+}
+.navegacion-principal a:hover {
+    background-color: var(--primario);
+    color: var(--oscuro);
+}
+
+/* hero */
+.hero {
+    background-image: url(../img/hero.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 450px;
+    position: relative; /*se tiene que poner el padre en posicion relativa, para que el hijo pueda tener posicion absoluta*/
+    margin-bottom: 2rem;
+
+}
+
+.contenido-hero {
+    position: absolute; 
+    background-color: rgb( 0,0,0, .7 ); /* sintaxis anterior */
+    background-color: rgb( 0 0 0 / 70%);
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.contenido-hero h2, .contenido-hero p { /*como llevan las mismas reglas, gracias al box sizen se puede poner con coma (,) y el gracias a eso lo entiende.*/
+    color: var(--blanco);
+    
+}
+
+
+.ubicacion{
+    display: flex;
+    align-items: flex-end; 
+}
+
+
+/* servicios*/
+@media (min-width: 768px ) {
+    .servicios{
+        display: grid; /* pone las propiedades de css grid */ 
+        grid-template-columns: repeat(3, 1fr); /* sirve para darle posicion al grid con esto se crean columnas*/
+        
+        /*este codigo que esta en comentario es porque es el mismo que el de arriba, solamente que son las alternativas formas de hacerlo
+        grid-template-columns: 33.3% 33.3% 33.3%;
+        grid-template-columns: 1fr 1fr 1fr;*/
+
+        column-gap: 1rem;/*sirve como separacion o para dar margenes*/
+
+    }
+     
+}
+
+.servicio{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.servicio h3{
+    color: var(--secundario);
+    font-weight: normal;
+
+}
+
+.servicio p{
+    line-height: 2;
+    text-align: center;
+}
+
+.servicio .iconos{
+    height: 15rem;
+    width: 15rem;
+    background-color: var(--primario);
+    border-radius: 50%; /*cuando pones el 50% del border radious se hace un circulo perfecto*/
+    display: flex; /*display flex lo coloca fentre al otro*/
+    justify-content: space-evenly; /*esta opcion tiene varios, asi que tienes que ir probando para saber cual le queda mejor*/
+    align-items: center; /* permite alinear verticalmente*/
+}
+
+/* contacto*/
+.formulario{
+    background-color: var(--gris);
+    width: min( 60rem, 100%); /*utiliza el valor mas pequeño*/
+    margin: 0 auto; /* siempre se usa cuando es un formulario o otro elemento y su padre no es un dispay flex*/
+    padding: 2rem;
+    border-radius: 2rem;
+
+}
+
+.formulario fieldset{
+    border: none;
+}
+
+.formulario legend{
+    text-align: center;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    color: var(--primario);
+
+}
+
+@media (min-width: 768px) {
+    .contenedor-campos {
+        display: grid;
+        grid-template-columns: 50% 50%; /* hace que las columnas se repitan en 50 y 50 ya que siempre toma el valor de 100*/
+        grid-template-rows: auto auto 20rem;
+        column-gap: 1rem; /*sirve para separa columnas*/
+        
+    }
+    .campo:nth-child(3),
+    .campo:nth-child(4){
+        grid-column: 1 / 3;
+
+    }
+}
+
+
+.campo{
+    margin-bottom: 1rem;
+}
+
+.campo label { 
+    color: var(--blanco);
+    font-weight: bold; /*sirve para cambiar la tipografia*/
+    margin-bottom: .5rem;
+    display: block;
+
+}
+
+.input-text { 
+    width: 100%; /* agarra todo el espacio disponible*/
+    border: none;
+    padding: 1.5rem;
+    border-radius: 1.5rem;   
+
+}
+
+.campo textarea {
+    height: 20rem; /*agrandar la barra de mensajes */
+}
+
+
+.footer{
+    text-align: center;
+}
+
